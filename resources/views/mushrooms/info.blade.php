@@ -11,7 +11,8 @@
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
-                        <h4 class="card-title"><strong>{{ $mushroom->name }}</strong></h5>
+                        <h4 class="card-title"><strong>{{ $mushroom->name }}</strong></h4>
+                        <p class="class-text"><i>{{ $mushroom->genus_name }} {{ $mushroom->specific_name }}</i></p>
                             <p class="card-text">{{$mushroom->edibility_notes}}</p>
                             <a href={{ $mushroom->wikipedia_link }}>More information</a>
                     </div>
@@ -34,7 +35,11 @@
                                     </ul>
                                     <p class="card-text">Cap is
                                         @foreach ($mushroom->cap->cap_suriace as $caps)
-                                            {{ $capsurface[$caps] }}
+                                            @if (!$loop->last)
+                                                {{ $capsurface[$caps] }},
+                                            @else
+                                                {{ $capsurface[$caps] }}
+                                            @endif
                                         @endforeach
                                     </p>
 

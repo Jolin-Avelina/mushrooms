@@ -13,6 +13,11 @@ class MushroomController extends Controller
         $mushrooms = Mushroom::all();
         return view('mushrooms.index', ['mushrooms' => $mushrooms]);
     }
+    public function search(Request $request){
+        $search = $request -> input('search');
+        $results = Mushroom::where('name','like','%$search%')->get();
+        return view('mushrooms.index', ['mushrooms' => $results]);
+    }
 
     public function info($id)
     {
