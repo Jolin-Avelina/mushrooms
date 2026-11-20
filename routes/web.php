@@ -10,5 +10,9 @@ Route::get('/', function () {
 });
 
 Route::get('/mushrooms',[MushroomController::class,'index'])->name('mushrooms.index');
-Route::get('/mushrooms/{id}',[MushroomController::class,'info'])->name('mushrooms.info');
-
+Route::get('/mushrooms/{id}',[MushroomController::class,'info'])->where('id', '[0-9]+')->name('mushrooms.info');
+Route::get('/mushrooms/search',[MushroomController::class,'search'])->name('mushrooms.search');
+// Route::get('/mushrooms/filter',[MushroomController::class,'search'])->name('mushrooms.search');
+Route::get('/mushrooms/searchform', function () {
+    return view('mushrooms.searchform');
+});

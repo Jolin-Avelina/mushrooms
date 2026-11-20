@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Mushroom;
 use Illuminate\Http\Request;
+use Laravel\Pail\ValueObjects\Origin\Console;
 
 class MushroomController extends Controller
 {
@@ -14,8 +15,17 @@ class MushroomController extends Controller
         return view('mushrooms.index', ['mushrooms' => $mushrooms]);
     }
     public function search(Request $request){
-        $search = $request -> input('search');
-        $results = Mushroom::where('name','like','%$search%')->get();
+        $search = $request ->input('search');
+        print($request->getContent());
+        $results = Mushroom::where('name','like','%'.$search.'%')->
+        orWhere('book_name','like','%'.$search.'%')->get();
+        return view('mushrooms.index', ['mushrooms' => $results]);
+    }
+    public function filter(Request $request){
+        $search = $request ->input('search');
+        print($request->getContent());
+        $results = Mushroom::where('name','like','%'.$search.'%')->
+        orWhere('book_name','like','%'.$search.'%')->get();
         return view('mushrooms.index', ['mushrooms' => $results]);
     }
 

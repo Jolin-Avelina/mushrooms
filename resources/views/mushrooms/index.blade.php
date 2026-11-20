@@ -7,7 +7,7 @@
     <div class="row row-cols-1 row-cols-md-6 g-4 m-2">
 
 
-        @foreach ($mushrooms as $mushroom)
+        @forelse ($mushrooms as $mushroom)
             <!-- <p>{{ $mushroom->name }}</p> -->
 
             <div class="col">
@@ -65,7 +65,9 @@
                 </div>
 
             </div>
+        @empty
+        This is empty!
 
-        @endforeach
+        @endforelse
     </div>
 @endsection
