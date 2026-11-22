@@ -3,6 +3,8 @@
 @section('title', 'Mushrooms')
 @section('content')
 
+    @include('mushrooms.searchtry')
+
     <!-- add padding and margins later -->
     <div class="row row-cols-1 row-cols-md-6 g-4 m-2">
 

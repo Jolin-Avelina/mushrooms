@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use App\Http\Filter\QueryFilter;
 class Mushroom extends Model
 {
     //
@@ -33,6 +34,7 @@ class Mushroom extends Model
         "season" => 'array',
         "enrichable" => 'boolean'
     ];
+    
     public function cap()
     {
         return $this->hasOne(Cap::class);
@@ -53,4 +55,7 @@ class Mushroom extends Model
     {
         return $this->hasOne(Ring::class);
     }
+
+    #search in here
+
 }
