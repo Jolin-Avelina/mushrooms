@@ -4,46 +4,87 @@
 @section('content')
 
     @if ($mushroom)
-        <div class="card mb-3">
+        <div class="card mb-3 m-2">
             <div class="row g-0">
                 <div class="col-md-4">
                     <img src={{ $mushroom->image_link }} class="img-fluid rounded-start" alt={{$mushroom->name}}>
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
-                        <h4 class="card-title"><strong>{{ $mushroom->name }}</strong></h4>
-                        <p class="class-text"><i>{{ $mushroom->genus_name }} {{ $mushroom->specific_name }}</i></p>
-                            <p class="card-text">{{$mushroom->edibility_notes}}</p>
-                            <a href={{ $mushroom->wikipedia_link }}>More information</a>
+                        <h4 class="card-title"><strong>{{ $mushroom->name }}</strong>
+                            @if ($mushroom->edibility == 'p')
+                                <span class="badge rounded-pill text-bg-danger">Poisonous</span>
+                            @elseif($mushroom->edibility == 'e')
+                                <span class="badge rounded-pill text-bg-success">Edible</span>
+                            @elseif($mushroom->edibility == 'i')
+                                <span class="badge rounded-pill text-bg-danger">Inedible</span>
+                            @endif
+                        </h4>
+                        <p class="class-text"><i>{{ $mushroom->genus_name }} {{ $mushroom->specific_name }}</i>
+                        </p>
+                        <p class="card-text">{{$mushroom->edibility_notes}}</p>
+                        <p class="card-text">
+                            Available during:
+                            @foreach ($mushroom->season as $season)
+                                @if ($season == 's')
+                                    <!-- <li>Spring</li> -->
+                                    <span class="badge rounded-pill text-bg-success">Spring</span>
+                                @endif
+                                @if ($season == 'u')
+                                    <!-- <li>Summer</li> -->
+                                    <span class="badge rounded-pill text-bg-warning">Summer</span>
+                                @endif
+                                @if ($season == 'a')
+                                    <!-- <li>Autumn</li> -->
+                                    <span class="badge rounded-pill text-bg-danger">Autumn</span>
+                                @endif
+                                @if ($season == 'w')
+                                    <!-- <li>Winter</li> -->
+                                    <span class="badge rounded-pill text-bg-primary">Winter</span>
+                                @endif
+                            @endforeach
+                        </p>
+                        <p class="class-text">
+                            Habitats
+                            @foreach ($mushroom->habitat as $habitat)
+                                <span class="badge rounded-pill text-bg-primary">
+                                    {{ $habitats[$habitat] }}
+                                </span>
+                            @endforeach
+                        </p>
+                        <p class="class-text">
+                            Produces
+                            @foreach ($mushroom->spore_print as $sp)
+                                {{ $available_colors[$sp] }}
+                                @if (!$loop->last),@endif
+                            @endforeach
+
+                            coloured spores.
+                        </p>
+                        <a href={{ $mushroom->wikipedia_link }}>More information</a>
                     </div>
 
-                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="row row-cols-1 row-cols-md-3 g-4 m-2">
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
                                     <h5 class="card-title">Cap Notes</h5>
                                     <p class="card-text">
-                                        Ranges from {{$mushroom->cap->cap_size[0]}} to {{$mushroom->cap->cap_size[1]}} cm.
+                                        Cap diameter ranges from {{$mushroom->cap->cap_size[0]}} to
+                                        {{$mushroom->cap->cap_size[1]}} cm.
                                     </p>
                                     <p class="card-text">
-
-                                    <ul>Caps may be
+                                        Shape may be
+                                        <br>
                                         @foreach($mushroom->cap->cap_shape as $cap_shape)
-
-                                            <li>{{ $capshape[$cap_shape] }}</li>
-                                        @endforeach
-                                    </ul>
-                                    <p class="card-text">Cap is
-                                        @foreach ($mushroom->cap->cap_suriace as $caps)
-                                            @if (!$loop->last)
-                                                {{ $capsurface[$caps] }},
-                                            @else
-                                                {{ $capsurface[$caps] }}
-                                            @endif
+                                            <span class="badge rounded-pill text-bg-primary">{{ $capshape[$cap_shape] }}</span>
                                         @endforeach
                                     </p>
-
-
+                                    <p class="card-text">Surface texture
+                                        <br>
+                                        @foreach ($mushroom->cap->cap_suriace as $caps)
+                                            <span class="badge rounded-pill text-bg-primary">{{ $capsurface[$caps] }}</span>
+                                        @endforeach
                                     </p>
                                 </div>
                             </div>
@@ -52,19 +93,33 @@
                             <div class="card">
                                 <div class="card-body">
                                     <h5 class="card-title">Gill Notes</h5>
+
                                     <p class="card-text">
+                                        Gill colour may be
+                                        <br>
                                         @foreach ($mushroom->gill->gill_color as $gc)
-                                            {{ $gc }}
+                                            <span class="badge rounded-pill text-bg-secondary">
+                                                {{$available_colors[$gc] }}
+                                            </span>
                                         @endforeach
                                     </p>
                                     <p class="card-text">
+                                        Gill attachment:
+                                        <br>
                                         @foreach ($mushroom->gill->gill_attachment as $ga)
-                                            {{ $ga }}
+                                            <span class="badge rounded-pill text-bg-secondary">
+                                                {{$gillA[$ga]}}
+                                            </span>
                                         @endforeach
                                     </p>
+
                                     <p class="card-text">
-                                        @foreach ($mushroom->gill->gill_spacing as $ga)
-                                            {{ $ga }}
+                                        Gill spacing is
+                                        <br>
+                                        @foreach ($mushroom->gill->gill_spacing as $gs)
+                                            <span class="badge rounded-pill text-bg-secondary">
+                                                {{ $gillSpacing[$gs] }}
+                                            </span>
                                         @endforeach
                                     </p>
                                 </div>
@@ -76,28 +131,38 @@
                                     <h5 class="card-title">Stem Notes</h5>
 
                                     <p class="card-text">
-                                        @foreach ($mushroom->stem->stem_height as $ga)
-                                            {{ $ga }}
+                                        Height ranges from {{ $mushroom->stem->stem_height[0] }} mm to
+                                        {{ $mushroom->stem->stem_height[1] }}mm.
+                                    </p>
+                                    <p class="card-text">
+                                        Width ranges from {{ $mushroom->stem->stem_width[0] }} mm to
+                                        {{ $mushroom->stem->stem_width[1] }} mm.
+                                    </p>
+                                    <p class="card-text">
+                                        Root traits:
+                                        <br>
+                                        @foreach ($mushroom->stem->stem_root as $sr)
+                                            <span class="badge text-bg-primary">{{ $stemRoot[$sr] }}</span>
+
                                         @endforeach
                                     </p>
                                     <p class="card-text">
-                                        @foreach ($mushroom->stem->stem_width as $ga)
-                                            {{ $ga }}
-                                        @endforeach
+                                        Stem surface is
+                                        @if ($mushroom->stem->stem_surface == 'f')
+                                            This mushroom has no surface.
+                                        @else
+                                            <br>
+                                            @foreach ($mushroom->stem->stem_surface as $su)
+                                                <span class="badge text-bg-primary">
+                                                    {{$capsurface[$su] }}
+                                                </span>
+                                            @endforeach
+                                        @endif
                                     </p>
                                     <p class="card-text">
-                                        @foreach ($mushroom->stem->stem_root as $ga)
-                                            {{ $ga }}
-                                        @endforeach
-                                    </p>
-                                    <p class="card-text">
-                                        @foreach ($mushroom->stem->stem_surface as $ga)
-                                            {{ $ga }}
-                                        @endforeach
-                                    </p>
-                                    <p class="card-text">
+                                        Stem colour
                                         @foreach ($mushroom->stem->stem_color as $ga)
-                                            {{ $ga }}
+                                            <span class="badge text-bg-primary">{{$available_colors[$ga] }}</span>
                                         @endforeach
                                     </p>
                                 </div>
@@ -108,9 +173,14 @@
                                 <div class="card-body">
                                     <h5 class="card-title">Veil Notes</h5>
                                     <p class="card-text">
-                                        {{ $mushroom->veil->veil_type }}
+                                        This mushroom has a
+                                        {{$veilType[$mushroom->veil->veil_type] }}
+                                        veil.
+                                        <br>
                                         @foreach ($mushroom->veil->veil_color as $ga)
-                                            {{ $ga }}
+                                            <span class="badge text-bg-primary">
+                                                {{$available_colors[$ga] }}
+                                            </span>
                                         @endforeach
                                     </p>
                                 </div>
@@ -121,13 +191,22 @@
                                 <div class="card-body">
                                     <h5 class="card-title">Ring Notes</h5>
                                     <p class="card-text">
+
                                         @if($mushroom->ring->has_ring)
+                                            Ring type:
                                             @foreach ($mushroom->ring->ring_type as $ga)
-                                                {{ $ga }}
+                                                <span class="badge text-bg-primary">
+                                                    {{ $ringType[$ga] }}
+                                                </span>
                                             @endforeach
+
                                             <br>
+
                                             @foreach ($mushroom->ring->ring_color as $ga)
-                                                {{ $ga }}
+                                                <span class="badge text-bg-primary">
+                                                    {{$available_colors[$ga] }}
+                                                </span>
+
                                             @endforeach
                                         @else
                                             No ring
@@ -142,6 +221,9 @@
             </div>
         </div>
     @else
-        <p>Not found!</p>
+        <div class="alert alert-danger" role="alert">
+            Mushroom not found!
+        </div>
+
     @endif
 @endsection

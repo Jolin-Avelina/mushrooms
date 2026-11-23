@@ -20,47 +20,47 @@ class MushroomController extends Controller
         // $name = $request->input('searchName');
         // $edible = $request->input('searchEdible');
 
-        $results=Mushroom::when(
-            request('searchName'), function($query, $searchName){
-                return $query->where('name', 'like','%'.$searchName."%")->orWhere('genus_name','like','%'.$searchName."%");
+        $results = Mushroom::when(
+            request('searchName'),
+            function ($query, $searchName) {
+                return $query->where('name', 'like', '%' . $searchName . "%")->orWhere('genus_name', 'like', '%' . $searchName . "%");
             }
         )->
-        when(
-            request('searchEdible'), function($query, $searchEdible){
-                return $query->where('edibility','like','%'.$searchEdible."%");
-            }
-        )->
-        when(
-            request('searchBruise'), function($query, $searchBruise){
-                return $query->where('has_bruises','like','%'.$searchBruise."%");
-            }
-        )->
-        when(
-            request('searchSeason'), function($query, $searchSeason){
-                return $query->where('season','like','%'.$searchSeason."%");
-            }
-        )->
-        when(
-            request('searchHabitat'), function($query, $searchHabitat){
-                return $query->where('habitat','like','%'.$searchHabitat."%");
-            }
-        )->
-        when(
-            request('searchSporePrintColor'), function($query, $searchSporePrintColor){
-                return $query->where('spore_print','like','%'.$searchSporePrintColor."%");
-            }
-        )->
-        get();
-        
+            when(
+                request('searchEdible'),
+                function ($query, $searchEdible) {
+                    return $query->where('edibility', 'like', '%' . $searchEdible . "%");
+                }
+            )->
+            when(
+                request('searchBruise'),
+                function ($query, $searchBruise) {
+                    return $query->where('has_bruises', 'like', '%' . $searchBruise . "%");
+                }
+            )->
+            when(
+                request('searchSeason'),
+                function ($query, $searchSeason) {
+                    return $query->where('season', 'like', '%' . $searchSeason . "%");
+                }
+            )->
+            when(
+                request('searchHabitat'),
+                function ($query, $searchHabitat) {
+                    return $query->where('habitat', 'like', '%' . $searchHabitat . "%");
+                }
+            )->
+            when(
+                request('searchSporePrintColor'),
+                function ($query, $searchSporePrintColor) {
+                    return $query->where('spore_print', 'like', '%' . $searchSporePrintColor . "%");
+                }
+            )->
+            get();
+
         return view('mushrooms.index', ['mushrooms' => $results]);
     }
-    public function searchEdible(Request $request)
-    {
-        $search = $request->input('search');
-        print ($request->getContent());
-        $results = Mushroom::where('edibility', 'like', '%' . $search . '%')->get();
-        return view('mushrooms.index', ['mushrooms' => $results]);
-    }
+
     public function filter(Request $request)
     {
         $search = $request->input('search');
@@ -86,6 +86,7 @@ class MushroomController extends Controller
 
         ];
         $capsurface = [
+            'f'=>'none',
             'i' => 'fibrous',
             'g' => 'grooves',
             'y' => 'scaly',
@@ -96,15 +97,96 @@ class MushroomController extends Controller
             'k' => 'silky',
             't' => 'sticky',
             'w' => 'wrinkled',
-            'e' => 'fleshy'
+            'e' => 'fleshy',
+            '?'=>'indeterminate'
         ];
+        $available_colors = [
+            'n' => 'brown',
+            'b' => 'buff',
+            "g" => 'gray',
+            'r' => 'green',
+            'p' => 'pink',
+            'u' => 'purple',
+            'e' => 'red',
+            'w' => 'white',
+            'y' => 'yellow',
+            'l' => 'blue',
+            'o' => 'orange',
+            'k' => 'black',
+            'f'=>'none',
+            '?'=>'indeterminate'
+        ];
+        $gillAttachment=[
+            'a' => 'adnate',
+            'x'=>'adnexed',
+            'd'=>'decurrent',
+            'e'=> 'free',
+            's'=>'sinuate',
+            'p'=>'pores',
+            'f'=>'none',
+            '?'=>'unknown'
+        ];
+        $gillSpacing=[
+            'c'=>'close',
+            'd'=>'distant',
+            '?'=>'indeterminate'
+        ];
+
+        $stemRoot=[
+            'b'=>'bulbous',
+            's'=>'swollen',
+            'c'=>'club',
+            'u'=>'cup',
+            'e'=>'equal',
+            'z'=>'rhizomorphs',
+            'r'=>'rooted',
+            '?'=>'indeterminate'
+        ];
+        $ringType=[
+            'c'=>'cobwebby',
+            'e'=>'evanescent',
+            'r'=>'flaring',
+            'g'=>'grooved',
+            'l'=>'large',
+            'p'=>'pendant',
+            's'=>'sheathing',
+            'z'=>'zone',
+            'y'=>'scaly',
+            'm'=>'movable',
+            'n'=>'none',
+            '?'=>'unknown'
+        ];
+        $veilType=[
+        'u'=>'universal',
+        'p'=>'partial',
+        '?'=>'indeterminate'
+        ];
+
+        $habitats=[
+            'g'=>'grasses',
+            ''=>'leaves',
+            'm'=>'meadows',
+            'p'=>'paths',
+            'h'=>'heaths',
+            'u'=>'urban',
+            'w'=>'waste',
+            'd'=>'woods'
+        ];
+
         #load from cap
         return view(
             'mushrooms.info',
             [
                 'mushroom' => $mushroom,
                 'capshape' => $capshape,
-                'capsurface' => $capsurface
+                'capsurface' => $capsurface,
+                'available_colors'=>$available_colors,
+                'gillA'=>$gillAttachment,
+                'gillSpacing'=>$gillSpacing,
+                'stemRoot'=>$stemRoot,
+                'ringType'=>$ringType,
+                'veilType'=>$veilType,
+                'habitats'=>$habitats
             ]
         );
     }

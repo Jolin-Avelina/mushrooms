@@ -1,6 +1,7 @@
 <h3>Hello! Testing!</h3>
 <form class="d-flex" action={{ route('mushrooms.search') }} method="GET">
     <!-- find by genus -->
+
     <select class="btn btn-secondary dropdown-toggle" name="searchName" aria-label="Default select example">
         <option selected value="">All Genus</option>
         <option value="Amanita">Amanita</option>
@@ -55,8 +56,6 @@
         <option value="n">Brown</option>
         <!-- <option value="b">buff</option> -->
     </select>
-
-    
 
     <!-- works but doesn't change on subsequent ones. Fix later -->
     <!-- only works when all dropdowns are filled -->

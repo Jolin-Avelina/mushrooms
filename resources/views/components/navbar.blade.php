@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light" style="background-color: rgb(255, 243, 214)">
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #542c13;" data-bs-theme="light">
   <div class="container-fluid">
     <a class="navbar-brand" href="/mushrooms">Mushrooms</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

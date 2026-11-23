@@ -4,6 +4,7 @@
 @section('content')
 
     @include('mushrooms.searchtry')
+    @include('mushrooms.captry')
 
     <!-- add padding and margins later -->
     <div class="row row-cols-1 row-cols-md-6 g-4 m-2">
@@ -34,7 +35,7 @@
 
 
                         <p class="card-text">{{ $mushroom->edibility_notes}}</p>
-                        <a href="/mushrooms/{{ $mushroom->id }}" class="btn btn-primary">More info</a>
+                        <a href="/mushrooms/{{ $mushroom->id }}" class="btn" style="background-color: #cea36f">More info</a>
                         <!-- <p class="card-text">
                         <ul>
                             @foreach ($mushroom->season as $season)
