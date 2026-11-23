@@ -70,8 +70,14 @@
                                 <div class="card-body">
                                     <h5 class="card-title">Cap Notes</h5>
                                     <p class="card-text">
-                                        Cap diameter ranges from {{$mushroom->cap->cap_size[0]}} to
-                                        {{$mushroom->cap->cap_size[1]}} cm.
+                                        @if ($mushroom->cap->cap_size == '[?]')
+                                            Cap does not have a determinate diameter.
+                                        @elseif(count($mushroom->cap->cap_size) == 1)
+                                            Cap diameter is {{ $mushroom->cap->cap_size[0] }}cm.
+                                        @else
+                                            Cap diameter ranges from {{$mushroom->cap->cap_size[0]}} to
+                                            {{$mushroom->cap->cap_size[1]}} cm.
+                                        @endif
                                     </p>
                                     <p class="card-text">
                                         Shape may be
@@ -131,16 +137,29 @@
                                     <h5 class="card-title">Stem Notes</h5>
 
                                     <p class="card-text">
-                                        Height ranges from {{ $mushroom->stem->stem_height[0] }} mm to
-                                        {{ $mushroom->stem->stem_height[1] }}mm.
+                                        @if ($mushroom->stem->stem_height == '[?]')
+                                            Stem does not have a determinate height.
+                                        @elseif(count($mushroom->stem->stem_height) == 1)
+                                            Height averages around {{ $mushroom->stem->stem_height[0] }}mm.
+                                        @else
+                                            Height ranges from {{ $mushroom->stem->stem_height[0] }} mm to
+                                            {{ $mushroom->stem->stem_height[1] }}mm.
+                                        @endif
                                     </p>
                                     <p class="card-text">
+                                        @if ($mushroom->stem->stem_width == '[?]')
+                                            Stem does not have a determinate Width.
+                                        @elseif(count($mushroom->stem->stem_width) == 1)
+                                            Width averages around {{ $mushroom->stem->stem_width[0] }}mm.
+                                        @else
                                         Width ranges from {{ $mushroom->stem->stem_width[0] }} mm to
                                         {{ $mushroom->stem->stem_width[1] }} mm.
+                                        @endif
                                     </p>
                                     <p class="card-text">
                                         Root traits:
                                         <br>
+                                        
                                         @foreach ($mushroom->stem->stem_root as $sr)
                                             <span class="badge text-bg-primary">{{ $stemRoot[$sr] }}</span>
 

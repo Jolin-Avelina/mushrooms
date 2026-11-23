@@ -82,7 +82,11 @@ class MushroomController extends Controller
             'f' => 'flat',
             's' => 'sunken',
             'p' => 'spherical',
-            'o' => 'others'
+            'o' => 'others',
+            'd'=> 'depressed',
+            '?'=>'indeterminate',
+            'e'=>'elongated',
+            'r'=>'branching'
 
         ];
         $capsurface = [
@@ -129,7 +133,8 @@ class MushroomController extends Controller
         $gillSpacing=[
             'c'=>'close',
             'd'=>'distant',
-            '?'=>'indeterminate'
+            '?'=>'indeterminate',
+            'f'=>'No gills'
         ];
 
         $stemRoot=[
@@ -140,7 +145,8 @@ class MushroomController extends Controller
             'e'=>'equal',
             'z'=>'rhizomorphs',
             'r'=>'rooted',
-            '?'=>'indeterminate'
+            '?'=>'indeterminate',
+            'f'=>'indeterminate'
         ];
         $ringType=[
             'c'=>'cobwebby',
@@ -154,7 +160,8 @@ class MushroomController extends Controller
             'y'=>'scaly',
             'm'=>'movable',
             'n'=>'none',
-            '?'=>'unknown'
+            '?'=>'unknown',
+            'f'=>'indeterminate'
         ];
         $veilType=[
         'u'=>'universal',
@@ -164,13 +171,14 @@ class MushroomController extends Controller
 
         $habitats=[
             'g'=>'grasses',
-            ''=>'leaves',
+            'l'=>'leaves',
             'm'=>'meadows',
             'p'=>'paths',
             'h'=>'heaths',
             'u'=>'urban',
             'w'=>'waste',
-            'd'=>'woods'
+            'd'=>'woods',
+            '?'=> 'indeterminate'
         ];
 
         #load from cap
