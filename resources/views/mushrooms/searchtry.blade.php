@@ -1,64 +1,86 @@
-<h3>Hello! Testing!</h3>
-<form class="d-flex" action={{ route('mushrooms.search') }} method="GET">
-    <!-- find by genus -->
-    <select class="btn btn-secondary dropdown-toggle" name="searchName" aria-label="Default select example">
-        <option selected value="">All Genus</option>
-        <option value="Amanita">Amanita</option>
-        <option value="Clitocybe">Clitocybe</option>
-        <option value="Mycena">Mycena</option>
-    </select>
-    <select class="btn btn-secondary dropdown-toggle" name="searchEdible" aria-label="Default select example">
-        <option selected value="">Edibility</option>
-        <option value="p">Poisonous</option>
-        <option value="e">Edible</option>
-        <option value="i">Inedible</option>
-    </select>
-    <select class="btn btn-secondary dropdown-toggle" name="searchBruise" aria-label="Default select example">
-        <option selected value="">Bruises</option>
-        <option value="">All</option>
-        <option value="0">Yes</option>
-        <option value="1">No</option>
-    </select>
-    <select class="btn btn-secondary dropdown-toggle" name="searchSeason" aria-label="Default select example">
-        <option selected value="">All Seasons</option>
-        <option value="s">Spring</option>
-        <option value="u">Summer</option>
-        <option value="a">Autumn</option>
-        <option value="w">Winter</option>
-        <option value="w">Winter</option>
-    </select>
-    <select class="btn btn-secondary dropdown-toggle" name="searchHabitat" aria-label="Default select example">
-        <option selected value="">All Habitats</option>
-        <!-- grasses=g, leaves=l, meadows=m, paths=p, heaths=h, urban=u, waste=w, woods=d -->
-        <option value="g">Grasses</option>
-        <option value="l">Leaves</option>
-        <option value="m">Meadows</option>
-        <option value="p">Paths</option>
-        <option value="h">Heaths</option>
-        <option value="u">Urban</option>
-        <option value="w">Waste</option>
-        <option value="d">Woods</option>
-    </select>
-    <select class="btn btn-secondary dropdown-toggle" name="searchSporePrintColor" aria-label="Default select example">
-        <option selected value="">Spore Print Colors</option>
-        <!-- brown=n, buff=b, gray=g, green=r, pink=p,purple=u, red=e, white=w, yellow=y, blue=l, orange=o,  black=k -->
-        <!-- <option value="e">Red</option> -->
-        <!-- <option value="o">Orange</option> -->
-        <option value="y">yellow</option>
-        <option value="r">Green</option>
-        <!-- <option value="l">Blue</option> -->
-        <option value="u">Purple</option>
-        <option value="p">Pink</option>
-        <option value="k">Black</option>
-        <option value="g">Gray</option>
-        <option value="w">White</option>
-        <option value="n">Brown</option>
-        <!-- <option value="b">buff</option> -->
-    </select>
+<form class="container-fluid py-3" action="{{ route('mushrooms.search') }}" method="GET">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="searchName">Name or genus</label>
+            <input
+                class="form-control"
+                id="searchName"
+                name="searchName"
+                type="search"
+                value="{{ request('searchName') }}"
+                placeholder="e.g. Amanita"
+            >
+        </div>
 
-    
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="searchEdible">Edibility</label>
+            <select class="form-select" id="searchEdible" name="searchEdible">
+                <option value="">Any</option>
+                <option value="e" @selected(request('searchEdible') === 'e')>Edible</option>
+                <option value="i" @selected(request('searchEdible') === 'i')>Inedible</option>
+                <option value="p" @selected(request('searchEdible') === 'p')>Poisonous</option>
+            </select>
+        </div>
 
-    <!-- works but doesn't change on subsequent ones. Fix later -->
-    <!-- only works when all dropdowns are filled -->
-    <button class="btn btn-outline-success" type="submit">Search</button>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="searchBruise">Bruises</label>
+            <select class="form-select" id="searchBruise" name="searchBruise">
+                <option value="">Any</option>
+                <option value="1" @selected(request('searchBruise') === '1')>Yes</option>
+                <option value="0" @selected(request('searchBruise') === '0')>No</option>
+            </select>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="searchSeason">Season</label>
+            <select class="form-select" id="searchSeason" name="searchSeason">
+                <option value="">Any</option>
+                <option value="s" @selected(request('searchSeason') === 's')>Spring</option>
+                <option value="u" @selected(request('searchSeason') === 'u')>Summer</option>
+                <option value="a" @selected(request('searchSeason') === 'a')>Autumn</option>
+                <option value="w" @selected(request('searchSeason') === 'w')>Winter</option>
+            </select>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="searchHabitat">Habitat</label>
+            <select class="form-select" id="searchHabitat" name="searchHabitat">
+                <option value="">Any</option>
+                <option value="g" @selected(request('searchHabitat') === 'g')>Grasses</option>
+                <option value="l" @selected(request('searchHabitat') === 'l')>Leaves</option>
+                <option value="m" @selected(request('searchHabitat') === 'm')>Meadows</option>
+                <option value="p" @selected(request('searchHabitat') === 'p')>Paths</option>
+                <option value="h" @selected(request('searchHabitat') === 'h')>Heaths</option>
+                <option value="u" @selected(request('searchHabitat') === 'u')>Urban</option>
+                <option value="w" @selected(request('searchHabitat') === 'w')>Waste</option>
+                <option value="d" @selected(request('searchHabitat') === 'd')>Woods</option>
+            </select>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="searchSporePrintColor">Spore print color</label>
+            <select class="form-select" id="searchSporePrintColor" name="searchSporePrintColor">
+                <option value="">Any</option>
+                <option value="n" @selected(request('searchSporePrintColor') === 'n')>Brown</option>
+                <option value="b" @selected(request('searchSporePrintColor') === 'b')>Buff</option>
+                <option value="g" @selected(request('searchSporePrintColor') === 'g')>Gray</option>
+                <option value="r" @selected(request('searchSporePrintColor') === 'r')>Green</option>
+                <option value="p" @selected(request('searchSporePrintColor') === 'p')>Pink</option>
+                <option value="u" @selected(request('searchSporePrintColor') === 'u')>Purple</option>
+                <option value="e" @selected(request('searchSporePrintColor') === 'e')>Red</option>
+                <option value="w" @selected(request('searchSporePrintColor') === 'w')>White</option>
+                <option value="y" @selected(request('searchSporePrintColor') === 'y')>Yellow</option>
+                <option value="l" @selected(request('searchSporePrintColor') === 'l')>Blue</option>
+                <option value="o" @selected(request('searchSporePrintColor') === 'o')>Orange</option>
+                <option value="k" @selected(request('searchSporePrintColor') === 'k')>Black</option>
+                <option value="f" @selected(request('searchSporePrintColor') === 'f')>None</option>
+                <option value="?" @selected(request('searchSporePrintColor') === '?')>Unknown</option>
+            </select>
+        </div>
+
+        <div class="col-12 col-md-auto d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Apply filters</button>
+            <a class="btn btn-outline-secondary" href="{{ route('mushrooms.index') }}">Clear</a>
+        </div>
+    </div>
 </form>
