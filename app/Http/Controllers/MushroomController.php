@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mushroom;
-use DB;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Laravel\Pail\ValueObjects\Origin\Console;
+use Illuminate\Validation\Rule;
 
 class MushroomController extends Controller
 {
@@ -17,48 +17,43 @@ class MushroomController extends Controller
     }
     public function search(Request $request)
     {
-        // $name = $request->input('searchName');
-        // $edible = $request->input('searchEdible');
+        $filters = $request->validate([
+            'searchName' => ['nullable', 'string', 'max:100'],
+            'searchEdible' => ['nullable', Rule::in(['e', 'i', 'p'])],
+            'searchBruise' => ['nullable', Rule::in(['0', '1'])],
+            'searchSeason' => ['nullable', Rule::in(['s', 'u', 'a', 'w'])],
+            'searchHabitat' => ['nullable', Rule::in(['g', 'l', 'm', 'p', 'h', 'u', 'w', 'd'])],
+            'searchSporePrintColor' => ['nullable', Rule::in(['n', 'b', 'g', 'r', 'p', 'u', 'e', 'w', 'y', 'l', 'o', 'k', 'f', '?'])],
+        ]);
 
-        $results = Mushroom::when(
-            request('searchName'),
-            function ($query, $searchName) {
-                return $query->where('name', 'like', '%' . $searchName . "%")->orWhere('genus_name', 'like', '%' . $searchName . "%");
-            }
-        )->
-            when(
-                request('searchEdible'),
-                function ($query, $searchEdible) {
-                    return $query->where('edibility', 'like', '%' . $searchEdible . "%");
+        $mushrooms = Mushroom::query()
+            ->when($filters['searchName'] ?? null, function (Builder $query, string $searchName) {
+                $query->where(function (Builder $query) use ($searchName) {
+                    $query->where('name', 'like', '%' . $searchName . '%')
+                        ->orWhere('genus_name', 'like', '%' . $searchName . '%');
+                });
+            })
+            ->when($filters['searchEdible'] ?? null, function (Builder $query, string $edibility) {
+                $query->where('edibility', $edibility);
+            })
+            ->when(
+                array_key_exists('searchBruise', $filters) && $filters['searchBruise'] !== null,
+                function (Builder $query) use ($filters) {
+                    $query->where('has_bruises', $filters['searchBruise']);
                 }
-            )->
-            when(
-                request('searchBruise'),
-                function ($query, $searchBruise) {
-                    return $query->where('has_bruises', 'like', '%' . $searchBruise . "%");
-                }
-            )->
-            when(
-                request('searchSeason'),
-                function ($query, $searchSeason) {
-                    return $query->where('season', 'like', '%' . $searchSeason . "%");
-                }
-            )->
-            when(
-                request('searchHabitat'),
-                function ($query, $searchHabitat) {
-                    return $query->where('habitat', 'like', '%' . $searchHabitat . "%");
-                }
-            )->
-            when(
-                request('searchSporePrintColor'),
-                function ($query, $searchSporePrintColor) {
-                    return $query->where('spore_print', 'like', '%' . $searchSporePrintColor . "%");
-                }
-            )->
-            get();
+            )
+            ->when($filters['searchSeason'] ?? null, function (Builder $query, string $season) {
+                $query->whereJsonContains('season', $season);
+            })
+            ->when($filters['searchHabitat'] ?? null, function (Builder $query, string $habitat) {
+                $query->whereJsonContains('habitat', $habitat);
+            })
+            ->when($filters['searchSporePrintColor'] ?? null, function (Builder $query, string $color) {
+                $query->whereJsonContains('spore_print', $color);
+            })
+            ->get();
 
-        return view('mushrooms.index', ['mushrooms' => $results]);
+        return view('mushrooms.index', ['mushrooms' => $mushrooms]);
     }
 
     public function filter(Request $request)
