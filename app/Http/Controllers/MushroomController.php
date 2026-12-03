@@ -75,20 +75,22 @@ class MushroomController extends Controller
     public function info($id)
     {
         $mushroom = Mushroom::find($id);
-        $capshape = [
-            'b' => 'bell',
-            'c' => 'conical',
-            'x' => 'convex',
-            'f' => 'flat',
-            's' => 'sunken',
-            'p' => 'spherical',
-            'o' => 'others',
-            'd'=> 'depressed',
-            '?'=>'indeterminate',
-            'e'=>'elongated',
-            'r'=>'branching'
+        $capshape=include('C:\xampp\htdocs\mushrooms\database\data\label_maps.php');
 
-        ];
+        // $capshape = [
+        //     'b' => 'bell',
+        //     'c' => 'conical',
+        //     'x' => 'convex',
+        //     'f' => 'flat',
+        //     's' => 'sunken',
+        //     'p' => 'spherical',
+        //     'o' => 'others',
+        //     'd'=> 'depressed',
+        //     '?'=>'indeterminate',
+        //     'e'=>'elongated',
+        //     'r'=>'branching'
+
+        // ];
         $capsurface = [
             'f'=>'none',
             'i' => 'fibrous',

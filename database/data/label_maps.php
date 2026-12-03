@@ -1,12 +1,16 @@
 <?php
-        $capshape = [
+return [
             'b' => 'bell',
             'c' => 'conical',
             'x' => 'convex',
             'f' => 'flat',
             's' => 'sunken',
             'p' => 'spherical',
-            'o' => 'others'
+            'o' => 'others',
+            'd'=> 'depressed',
+            '?'=>'indeterminate',
+            'e'=>'elongated',
+            'r'=>'branching'
 
         ];
         $capsurface = [
@@ -53,7 +57,8 @@
         $gillSpacing=[
             'c'=>'close',
             'd'=>'distant',
-            '?'=>'indeterminate'
+            '?'=>'indeterminate',
+            'f'=>'No gills'
         ];
 
         $stemRoot=[
@@ -64,7 +69,8 @@
             'e'=>'equal',
             'z'=>'rhizomorphs',
             'r'=>'rooted',
-            '?'=>'indeterminate'
+            '?'=>'indeterminate',
+            'f'=>'indeterminate'
         ];
         $ringType=[
             'c'=>'cobwebby',
@@ -78,10 +84,23 @@
             'y'=>'scaly',
             'm'=>'movable',
             'n'=>'none',
-            '?'=>'unknown'
+            '?'=>'unknown',
+            'f'=>'indeterminate'
         ];
         $veilType=[
         'u'=>'universal',
         'p'=>'partial',
         '?'=>'indeterminate'
+        ];
+
+        $habitats=[
+            'g'=>'grasses',
+            'l'=>'leaves',
+            'm'=>'meadows',
+            'p'=>'paths',
+            'h'=>'heaths',
+            'u'=>'urban',
+            'w'=>'waste',
+            'd'=>'woods',
+            '?'=> 'indeterminate'
         ];
