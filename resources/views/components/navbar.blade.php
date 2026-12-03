@@ -28,8 +28,6 @@
         </li> -->
 
       </ul>
-
-      @include('components.searchbar')
     </div>
   </div>
 </nav>

@@ -17,7 +17,7 @@
                             @elseif($mushroom->edibility == 'e')
                                 <span class="badge rounded-pill text-bg-success">Edible</span>
                             @elseif($mushroom->edibility == 'i')
-                                <span class="badge rounded-pill text-bg-danger">Inedible</span>
+                                <span class="badge rounded-pill text-bg-secondary">Inedible</span>
                             @endif
                         </h4>
                         <p class="class-text"><i>{{ $mushroom->genus_name }} {{ $mushroom->specific_name }}</i>
