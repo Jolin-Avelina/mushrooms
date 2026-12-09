@@ -354,6 +354,7 @@
 </head>
 
 <body>
+
     <main class="game">
         <header class="banner">
             <h1>🍄 MUSHROOMDLE</h1>
