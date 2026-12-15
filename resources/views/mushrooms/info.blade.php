@@ -139,6 +139,7 @@
                                     <p class="card-text">
                                         @if ($mushroom->stem->stem_height == '[?]')
                                             Stem does not have a determinate height.
+                                        
                                         @elseif(count($mushroom->stem->stem_height) == 1)
                                             Height averages around {{ $mushroom->stem->stem_height[0] }}mm.
                                         @else
@@ -147,8 +148,8 @@
                                         @endif
                                     </p>
                                     <p class="card-text">
-                                        @if ($mushroom->stem->stem_width == '[?]')
-                                            Stem does not have a determinate Width.
+                                        @if ($mushroom->stem->stem_width == '[?]'||$mushroom->stem->stem_width == NULL)
+                                            Stem does not have a determinate width.
                                         @elseif(count($mushroom->stem->stem_width) == 1)
                                             Width averages around {{ $mushroom->stem->stem_width[0] }}mm.
                                         @else
@@ -181,7 +182,7 @@
                                     <p class="card-text">
                                         Stem colour
                                         @foreach ($mushroom->stem->stem_color as $ga)
-                                            <span class="badge text-bg-primary">{{$available_colors[$ga] }}</span>
+                                            <span class="badge text-bg-primary">{{$available_colors[trim($ga)] }}</span>
                                         @endforeach
                                     </p>
                                 </div>
