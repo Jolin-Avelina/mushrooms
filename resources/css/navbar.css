@@ -1,0 +1,200 @@
+.site-nav,
+.site-nav .navbar-brand,
+.site-nav .nav-link,
+.site-nav .btn {
+    font-family: var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+}
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: linear-gradient(180deg, #331f16 0%, #24150f 100%);
+    border-bottom: 1px solid rgba(216, 180, 138, 0.28);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.site-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(1016px, 100%);
+    margin: 0 auto;
+    padding: 10px 18px;
+}
+
+.site-nav__left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.site-nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.site-nav__links,
+.site-nav__auth {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #eadfd3;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-active {
+    color: #ffffff;
+    background: rgba(216, 180, 138, 0.18);
+    border-color: rgba(216, 180, 138, 0.42);
+}
+
+.site-nav__btn {
+    border-color: rgba(216, 180, 138, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+}
+
+.site-nav__btn--primary {
+    border-color: rgba(246, 231, 212, 0.4);
+    background: #a97449;
+    color: #fff8f0;
+}
+
+.site-nav__btn--primary:hover {
+    background: #bf8758;
+    border-color: rgba(246, 231, 212, 0.65);
+}
+
+.site-nav__user {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    color: #f8fafc;
+    font-size: 0.94rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.site-nav__badge {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #d8b48a;
+    color: #1f140e;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.site-nav__toggle {
+    display: none;
+    padding: 6px 10px;
+    border: 1px solid rgba(216, 180, 138, 0.35);
+    border-radius: 6px;
+    background: #24150f;
+    color: #f8fafc;
+    font-size: 0.94rem;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .site-nav__inner {
+        flex-wrap: wrap;
+    }
+
+    .site-nav__toggle {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .site-nav__menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(216, 180, 138, 0.25);
+    }
+
+    .site-nav__menu.is-open {
+        display: flex;
+    }
+
+    .site-nav__left,
+    .site-nav__links,
+    .site-nav__auth {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.site-bs-nav,
+.site-bs-nav .navbar-brand,
+.site-bs-nav .nav-link,
+.site-bs-nav .btn,
+.site-bs-nav span {
+    font-family: Arial, Helvetica, sans-serif !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+.site-bs-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(18, 21, 28, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    --bs-navbar-brand-padding-y: 0.375rem;
+    --bs-navbar-brand-font-size: 0.94rem;
+}
+
+.site-bs-nav,
+.site-bs-nav .navbar-brand,
+.site-bs-nav .nav-link,
+.site-bs-nav .btn,
+.site-bs-nav span,
+.site-bs-nav button {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 0.94rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.site-bs-nav .navbar-brand {
+    padding: 6px 12px !important;
+    margin-right: 6px !important;
+    color: #e2e8f0 !important;
+}

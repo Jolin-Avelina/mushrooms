@@ -5,13 +5,13 @@
 }
 
 .specimen-panel {
-    background: rgba(25, 29, 38, 0.72);
+    background: rgba(22, 26, 36, 0.9);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     padding: 22px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
 
 .specimen-hero {
@@ -26,7 +26,7 @@
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     background: #0f1218;
     display: block;
 }
@@ -40,24 +40,24 @@
 
 .specimen-title {
     margin: 0;
-    font-size: 1.75rem;
+    font-size: 1.92rem;
     font-weight: 800;
-    color: #f3f6f9;
+    color: #ffffff;
     letter-spacing: -0.02em;
 }
 
 .specimen-sci {
     margin: 4px 0 14px;
     font-style: italic;
-    color: #96a0b0;
-    font-size: 0.95rem;
+    color: #cbd5e1;
+    font-size: 1.02rem;
 }
 
 .specimen-copy {
     margin: 0 0 10px;
-    color: #d3dae4;
-    font-size: 0.92rem;
-    line-height: 1.5;
+    color: #f1f5f9;
+    font-size: 1rem;
+    line-height: 1.55;
 }
 
 .specimen-meta-line {
@@ -66,8 +66,8 @@
     align-items: center;
     gap: 6px;
     margin: 0 0 10px;
-    color: #b7c1cf;
-    font-size: 0.88rem;
+    color: #e2e8f0;
+    font-size: 0.96rem;
 }
 
 .specimen-tags {
@@ -79,26 +79,26 @@
 .specimen-tag {
     display: inline-flex;
     align-items: center;
-    padding: 2px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
-    font-size: 0.74rem;
+    font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.02em;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.06);
-    color: #e4eaf2;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
 }
 
 .specimen-tag--toxic {
-    background: rgba(239, 68, 68, 0.18);
-    border-color: rgba(248, 113, 113, 0.45);
-    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.28);
+    border-color: rgba(248, 113, 113, 0.62);
+    color: #fee2e2;
 }
 
 .specimen-tag--edible {
-    background: rgba(124, 147, 184, 0.22);
-    border-color: rgba(147, 197, 253, 0.42);
-    color: #bfdbfe;
+    background: rgba(124, 147, 184, 0.34);
+    border-color: rgba(147, 197, 253, 0.62);
+    color: #dbeafe;
 }
 
 .specimen-actions {
@@ -111,31 +111,31 @@
 .specimen-btn {
     display: inline-flex;
     align-items: center;
-    padding: 8px 14px;
+    padding: 8px 15px;
     border-radius: 6px;
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     font-weight: 700;
-    color: #f4f7fb;
-    background: rgba(124, 147, 184, 0.24);
-    border: 1px solid rgba(124, 147, 184, 0.5);
+    color: #ffffff;
+    background: rgba(124, 147, 184, 0.36);
+    border: 1px solid rgba(149, 170, 204, 0.72);
     cursor: pointer;
 }
 
 .specimen-btn:hover {
     color: #ffffff;
-    background: rgba(124, 147, 184, 0.38);
+    background: rgba(124, 147, 184, 0.5);
 }
 
 .specimen-btn--ghost {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.24);
 }
 
 .specimen-btn--danger {
-    background: rgba(239, 68, 68, 0.2);
-    border-color: rgba(248, 113, 113, 0.45);
-    color: #fecaca;
+    background: rgba(239, 68, 68, 0.3);
+    border-color: rgba(248, 113, 113, 0.62);
+    color: #fee2e2;
 }
 
 .specimen-notes-grid {
@@ -146,17 +146,17 @@
 }
 
 .specimen-card {
-    background: rgba(18, 21, 28, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(18, 21, 28, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 8px;
     padding: 16px;
 }
 
 .specimen-card h2 {
     margin: 0 0 12px;
-    font-size: 1.05rem;
+    font-size: 1.14rem;
     font-weight: 700;
-    color: #f1f4f8;
+    color: #ffffff;
 }
 
 .specimen-field {
@@ -169,14 +169,14 @@
 
 .specimen-field__label {
     display: block;
-    font-size: 0.8rem;
-    color: #9ba4b2;
+    font-size: 0.86rem;
+    color: #cbd5e1;
     margin-bottom: 4px;
 }
 
 .specimen-field__value {
-    color: #d7dee8;
-    font-size: 0.88rem;
+    color: #ffffff;
+    font-size: 0.96rem;
 }
 
 @media (max-width: 900px) {
