@@ -6,6 +6,8 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/sass/app.scss',
+                'resources/css/catalog.css',
+                'resources/css/specimen.css',
                 'resources/css/mushroomdle.css',
                 'resources/js/app.js',
                 'resources/js/mushroomdle.js',

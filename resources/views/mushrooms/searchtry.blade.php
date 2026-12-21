@@ -1,4 +1,4 @@
-<form class="container-fluid py-3" action="{{ route('mushrooms.search') }}" method="GET">
+<form class="filter-bar" action="{{ route('mushrooms.search') }}" method="GET">
     <div class="row g-3 align-items-end">
         <div class="col-12 col-md-4">
             <label class="form-label" for="searchName">Name or genus</label>
@@ -79,8 +79,8 @@
         </div>
 
         <div class="col-12 col-md-auto d-flex gap-2">
-            <button class="btn" type="submit" style="background-color: #cea36f">Apply filters</button>
-            <a class="btn btn-outline-secondary" href="{{ route('mushrooms.index') }}">Clear</a>
+            <button class="filter-bar__submit" type="submit">Apply filters</button>
+            <a class="filter-bar__clear" href="{{ route('mushrooms.index') }}">Clear</a>
         </div>
     </div>
 </form>

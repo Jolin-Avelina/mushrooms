@@ -8,12 +8,12 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js', 'resources/css/mushroomdle.css', 'resources/js/mushroomdle.js'])
 </head>
 
-<body>
+<body class="mushroomdle-body" style="--cavern-url: url('{{ asset('images/mushroomdle-cavern.png') }}');">
     @include('components.navbar')
 
     <main class="game">
         <header class="banner">
-            <h1>MUSHROOMDLE</h1>
+            <img src="{{ asset('images/mushroomdle_logo.png') }}" alt="Mushroomdle" class="mushroomdle-logo">
             <p>Daily fungus. Guess the mystery mushroom</p>
         </header>
 
@@ -114,7 +114,7 @@
                     @if ($guesses->isNotEmpty())
                         @foreach ($guesses as $row)
                             @php($mushroom = $row['mushroom'])
-                            <tr>
+                            <tr class="{{ $loop->first ? 'is-latest' : '' }}">
                                 <td class="mushroom-cell is-{{ $row['name_status'] }}">
                                     <div class="mushroom-info">
                                         @if ($mushroom->image_link)

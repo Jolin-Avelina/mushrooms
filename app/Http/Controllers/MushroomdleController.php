@@ -79,6 +79,7 @@ class MushroomdleController extends Controller
                 ];
             })
             ->filter(fn (array $row) => $row['mushroom'] !== null)
+            ->reverse()
             ->values();
 
         return view('mushroomdle.index', [

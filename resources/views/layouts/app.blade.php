@@ -5,10 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @vite(['resources/sass/app.scss', 'resources/css/catalog.css', 'resources/js/app.js'])
+    @stack('styles')
 </head>
 
-<body>
+<body class="arcade-body">
     @include('components.navbar')
     @if (session('success'))
         <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
