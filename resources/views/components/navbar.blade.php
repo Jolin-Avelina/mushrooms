@@ -10,11 +10,15 @@
           <a class="nav-link active" aria-current="page" href="/mushrooms">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Search</a>
+          <a class="nav-link" href="{{ route('mushroomdle.index') }}">Mushroomdle</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Mushroomdle</a>
-        </li>
+        @auth
+          @if (auth()->user()->isAdmin())
+            <li class="nav-item">
+              <a class="nav-link" href="{{ route('mushrooms.createform') }}">Add mushroom</a>
+            </li>
+          @endif
+        @endauth
         <!-- <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Dropdown
@@ -27,6 +31,27 @@
           </ul>
         </li> -->
 
+      </ul>
+      <ul class="navbar-nav">
+        @guest
+          <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Register</a></li>
+        @else
+          <li class="nav-item">
+            <span class="nav-link text-white">
+              {{ auth()->user()->name }}
+              @if (auth()->user()->isAdmin())
+                <span class="badge ms-1" style="background-color: #cea36f;">Admin</span>
+              @endif
+            </span>
+          </li>
+          <li class="nav-item">
+            <form method="POST" action="{{ route('logout') }}">
+              @csrf
+              <button type="submit" class="btn btn-link nav-link">Logout</button>
+            </form>
+          </li>
+        @endguest
       </ul>
     </div>
   </div>

@@ -3,12 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Stem extends Model
 {
     //
+    use SoftDeletes;
+
     protected $fillable = [
         "mushroom_id",
+        'name',
         "stem_height",
         'stem_width',
         'stem_root',
@@ -23,7 +27,8 @@ class Stem extends Model
         'stem_color' => 'array',
         'mushroom_id' => 'integer'
     ];
-    public function mushroom(){
-        return $this->BelongsTo(Mushroom::class);
+    public function mushroom()
+    {
+        return $this->BelongsTo(Mushroom::class, 'mushroom_id');
     }
 }

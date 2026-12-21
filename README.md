@@ -1,66 +1,107 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mushroom Encyclopedia
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel web app for browsing mushroom information and playing **Mushroomdle**, a daily mushroom-guessing game. Administrators can create, edit, and delete mushroom records.
 
-## About Laravel
+## Problem Statement
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Identifying mushrooms is hard. Information is scattered across field guides and websites, and it is rarely organised by the physical traits people actually see in the field, such as cap, gills, stem, veil, and ring. Beginners have no single place to look up a species, compare features, and learn them in an engaging way. Misidentification can also be dangerous.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Solution
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The Mushroom Encyclopedia gathers mushroom data in one searchable catalogue. Each species has a detail page and can be filtered by its morphological features. Mushroomdle makes learning the features fun: players guess the mystery mushroom and get feedback on how close each guess is. Role-based access means only administrators can change the catalogue, so the data stays trustworthy.
 
-## Learning Laravel
+> This app is for education only. Never eat a wild mushroom based on information from this app.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Features
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Mushroom catalogue**: browse all mushrooms with a detail page for each species.
+- **Search and filtering**: find mushrooms by name and by cap, gill, stem, veil, and ring characteristics.
+- **Mushroomdle**: a guessing game with two modes.
+  - *Daily*: one mystery mushroom per day.
+  - *Infinite*: start new games as often as you like.
+- **Mushroomdle stats**: logged-in players can see their game history and statistics.
+- **Authentication**: register, log in, and log out. Registration always creates a regular user, and role changes are never accepted from the form.
+- **Role-based access**: regular users browse and play. Admins also create, edit, and delete mushrooms (including cap, gill, stem, veil, and ring details).
+- **Seeded data**: the mushroom data is imported from JSON files in `database/data`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Test Accounts
 
-## Laravel Sponsors
+Create these accounts by running the seeder (see below).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Role  | Email                   | Password     |
+|-------|-------------------------|--------------|
+| Admin | `admin@mushrooms.com`   | `admin123`   |
+| User  | `reguser@mushrooms.com` | `reguser123` |
 
-### Premium Partners
+Running the seeder again resets these accounts to the values above. Change or remove them before any production deployment.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Tech Stack
 
-## Contributing
+- **Backend:** PHP 8.4+, Laravel 11
+- **Authentication:** Laravel session auth, `laravel/ui`, and a custom admin middleware
+- **Database:** SQLite by default (MySQL also works)
+- **Frontend:** Blade templates, Bootstrap 5, Tailwind CSS, Sass, and vanilla JavaScript, built with Vite
+- **Testing:** PHPUnit 11
+- **Deployment:** Railway (`railway.json`)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## How to Run Locally
 
-## Code of Conduct
+### Prerequisites
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 8.4 or newer with the SQLite extension
+- Composer
+- Node.js and npm
 
-## Security Vulnerabilities
+### Steps
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. Install the PHP dependencies:
 
-## License
+   ```sh
+   composer install
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+2. Set up the environment file and generate an app key:
+
+   ```sh
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+   On Windows PowerShell, use `Copy-Item .env.example .env`.
+
+3. Create the SQLite database file (the default `DB_CONNECTION=sqlite`):
+
+   ```sh
+   touch database/database.sqlite
+   ```
+
+   On Windows PowerShell, use `New-Item database/database.sqlite -ItemType File`. To use MySQL instead, set the `DB_*` values in `.env`.
+
+4. Run the migrations and seed the mushroom data and test accounts:
+
+   ```sh
+   php artisan migrate --seed
+   ```
+
+5. Install the frontend dependencies and build the assets:
+
+   ```sh
+   npm install
+   npm run build
+   ```
+
+   For development with hot reload, run `npm run dev` in a separate terminal.
+
+6. Start the app:
+
+   ```sh
+   php artisan serve
+   ```
+
+7. Open <http://localhost:8000> and log in with a test account.
+
+## Tests
+
+```sh
+php artisan test
+```
